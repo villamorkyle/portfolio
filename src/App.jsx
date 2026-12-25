@@ -81,12 +81,44 @@ const projects = [
     url: "https://github.com/villamorkyle/School-Projects",
     linkLabel: "View source on GitHub",
   },
+  {
+    name: "Taskflow",
+    category: "Productivity",
+    type: "taskflow",
+    description:
+      "A calm personal task manager for keeping everyday priorities clear and protected.",
+    details:
+      "Taskflow is a focused productivity app with account-based access, a clean daily task experience, appearance controls, and Auth0 sign-in.",
+    tags: ["React", "Task management", "Auth0", "Vercel"],
+    number: "06",
+    url: "https://dx-final-output-todo-rbpg.vercel.app/",
+  },
 ];
 
-const filters = ["All", "E-commerce", "Booking", "Education", "AI", "Desktop"];
+const filters = ["All", "E-commerce", "Booking", "Education", "AI", "Desktop", "Productivity"];
 const heroSlides = ["booking", "store", "studio"];
 
 function ProjectPreview({ type }) {
+  if (type === "taskflow") {
+    return (
+      <div className="preview preview-taskflow" aria-hidden="true">
+        <div className="taskflow-topbar">
+          <span className="taskflow-brand"><i>✓</i><b>Taskflow<small>A little more focus, every day</small></b></span>
+          <span className="taskflow-appearance">◐ Appearance</span>
+        </div>
+        <div className="taskflow-shell">
+          <div className="taskflow-card">
+            <span className="taskflow-spark">✦</span>
+            <small>A CLEARER DAY STARTS HERE</small>
+            <b>Make room for<br />what matters.</b>
+            <p>Sign in to see your personal tasks.<br />Your list is protected by your account.</p>
+            <span className="taskflow-login">Continue with Auth0 <i>→</i></span>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   if (type === "inventory") {
     return (
       <div className="preview preview-inventory" aria-hidden="true">
